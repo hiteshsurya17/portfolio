@@ -244,7 +244,7 @@ function App() {
             />
             <textarea
               name="message"
-              rows="4"
+              rows={4}
               placeholder="Your Message"
               className="w-full px-4 py-3 border border-yellow-400 rounded-xl focus:outline-none focus:ring-2 focus:ring-yellow-500 text-gray-900 font-semibold placeholder-gray-500"
               required
