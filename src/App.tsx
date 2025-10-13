@@ -10,7 +10,7 @@ function App() {
         <div className="absolute bottom-0 right-0 w-72 h-72 bg-amber-500 opacity-10 blur-3xl rounded-full"></div>
         {/* Profile Image */}
         <img
-          src="/hitesh_dp.png" // replace with your image path in public/
+          src={`${import.meta.env.BASE_URL}hitesh_dp.png`} // replace with your image path in public/
           alt="Hitesh Chowdary Suryadevara"
           className="w-40 h-40 md:w-56 md:h-56 ml-3 rounded-full shadow-lg object-cover"
         />
@@ -35,7 +35,7 @@ function App() {
             className="transform transition-transform duration-300 hover:scale-110 hover:-translate-y-1"
           >
             <img
-              src="/resume.png"
+              src={`${import.meta.env.BASE_URL}resume.png`}
               alt="Resume"
               className="w-12 h-13 md:w-12 md:h-13 "
             />
@@ -49,7 +49,7 @@ function App() {
             className="transform transition-transform duration-300 hover:scale-110 hover:-translate-y-1"
           >
             <img
-              src="/certifications.webp"
+              src={`${import.meta.env.BASE_URL}certifications.webp`}
               alt="Certifications"
               className="w-12 h-12 md:w-13 md:h-13 "
             />
@@ -63,7 +63,7 @@ function App() {
             className="transform transition-transform duration-300 hover:scale-110 hover:-translate-y-1"
           >
             <img
-              src="/linkedin.png"
+              src={`${import.meta.env.BASE_URL}linkedin.png`}
               alt="LinkedIn"
               className="w-12 h-12 md:w-12 md:h-12 object-cover"
             />
@@ -77,7 +77,7 @@ function App() {
             className="transform transition-transform duration-300 hover:scale-110 hover:-translate-y-1"
           >
             <img
-              src="/github.webp"
+              src={`${import.meta.env.BASE_URL}github.webp`}
               alt="GitHub"
               className="w-27 h-12 md:w-27 md:h-13 object-cover"
             />
@@ -105,13 +105,13 @@ function App() {
     <div className="snap-center flex flex-col md:flex-row items-center md:items-start md:space-x-6 bg-amber-50 p-6 md:p-8 rounded-2xl shadow-lg hover:shadow-yellow-300/40 transition-all duration-300">
       {/* Image */}
       <div className="flex flex-col md:mt-12 items-center md:w-2/7 space-y-3">
-        <img src="/ShiftGenieLogo_tilted.png" alt="ShiftGenie" className="w-48 h-auto object-contain transition-transform duration-300 hover:scale-105" />
+        <img src={`${import.meta.env.BASE_URL}ShiftGenieLogo_tilted.png`} alt="ShiftGenie" className="w-48 h-auto object-contain transition-transform duration-300 hover:scale-105" />
         <div className="flex space-x-4">
           <a href="https://play.google.com/store/apps/details?id=com.hitesh.ShiftGenieApp&hl=en_US" target="_blank" rel="noopener noreferrer">
-            <img src="/playstore.svg" alt="Play Store" className="w-12 h-12 transition-transform duration-300 hover:scale-110" />
+            <img src={`${import.meta.env.BASE_URL}playstore.svg`} alt="Play Store" className="w-12 h-12 transition-transform duration-300 hover:scale-110" />
           </a>
           <a href="https://apps.apple.com/us/app/shiftgenie/id6751147756" target="_blank" rel="noopener noreferrer">
-            <img src="/appstore.webp" alt="App Store" className="w-12 h-12 transition-transform duration-300 hover:scale-110" />
+            <img src={`${import.meta.env.BASE_URL}appstore.webp`} alt="App Store" className="w-12 h-12 transition-transform duration-300 hover:scale-110" />
           </a>
         </div>
       </div>
@@ -142,8 +142,8 @@ function App() {
     <div className="snap-center flex flex-col md:flex-row-reverse items-center md:items-start md:space-x-6 md:space-x-reverse bg-amber-50 p-6 md:p-8 rounded-2xl shadow-lg hover:shadow-yellow-300/40 transition-all duration-300">
       {/* Image */}
       <div className="flex flex-col items-center md:w-1/3 md:mt-6 space-y-3">
-        <img src="/dfw_fd.webp" alt="DFW Flight Delay System" className="w-72 h-44 md:w-80 md:h-52 rounded-xl shadow-sm transition-transform duration-300 hover:scale-105" />
-        <img src="/pred-stats.webp" alt="Prediction Stats" className="hidden md:block w-72 h-44 md:w-80 md:h-52  rounded-xl shadow-sm transition-transform duration-300 hover:scale-105" />
+        <img src={`${import.meta.env.BASE_URL}dfw_fd.webp`} alt="DFW Flight Delay System" className="w-72 h-44 md:w-80 md:h-52 rounded-xl shadow-sm transition-transform duration-300 hover:scale-105" />
+        <img src={`${import.meta.env.BASE_URL}pred-stats.webp`} alt="Prediction Stats" className="hidden md:block w-72 h-44 md:w-80 md:h-52  rounded-xl shadow-sm transition-transform duration-300 hover:scale-105" />
       </div>
 
       {/* Text */}
@@ -153,12 +153,12 @@ function App() {
         DFW Flight Delay Prediction ✈️
       </h3>
       <a href="https://medium.com/@suryadevarahitesh170/predicting-the-unpredictable-my-attempt-at-forecasting-dfw-flight-delays-with-machine-learning-a22cde9c5cba" target="_blank" rel="noopener noreferrer" className="hover:scale-110 transition duration-300">
-        <img src="/blog.png" alt="Blog" className="w-10 h-10 md:w-9 md:h-9" />
+        <img src={`${import.meta.env.BASE_URL}blog.png`} alt="Blog" className="w-10 h-10 md:w-9 md:h-9" />
       </a>
     </div>
     
     <a href="https://hiteshdfwdelaysense.pythonanywhere.com/" target="_blank" rel="noopener noreferrer" className="flex items-center text-base font-semibold text-blue-700 hover:text-blue-900 underline mb-1">
-      <img src="/link.png" alt="Link" className="w-5 h-5 mr-1" /> hiteshdfwdelaysense.com
+      <img src={`${import.meta.env.BASE_URL}link.png`} alt="Link" className="w-5 h-5 mr-1" /> hiteshdfwdelaysense.com
     </a>
 
     <p className="text-lg md:text-xl font-semibold leading-relaxed">
@@ -210,7 +210,7 @@ function App() {
           {/* Email Section */}
           <div className="flex items-center justify-center space-x-3 pt-2">
             <img
-              src="/email.png"
+              src={`${import.meta.env.BASE_URL}email.png`}
               alt="Email"
               className="w-11 h-11 drop-shadow-md hover:scale-110 transition-transform duration-300"
             />
