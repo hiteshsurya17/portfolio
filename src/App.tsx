@@ -29,7 +29,7 @@ function App() {
           </p>
           <div className='flex flex-row space-x-1'>
           <a
-            href="/Hitesh_resume_0825.pdf"
+            href={`${import.meta.env.BASE_URL}Hitesh_resume_0825.pdf`}
             target="_blank"
             rel="noopener noreferrer"
             className="transform transition-transform duration-300 hover:scale-110 hover:-translate-y-1"
