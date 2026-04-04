@@ -2,9 +2,9 @@ import './App.css'
 
 function App() {
   return (
-    <div className="snap-y snap-proximity h-screen overflow-y-scroll scroll-smooth bg-yellow-300 text-gray-900 px-6 md:px-20 py-10 space-y-20 ">
+    <div className="min-h-screen bg-yellow-300 text-gray-900 px-6 md:px-20 py-10 space-y-20">
       {/* Hero Section */}
-      <section className="snap-center flex flex-col md:flex-row items-center md:items-start md:space-x-6 mt-3">
+      <section className="relative flex flex-col md:flex-row items-center md:items-start md:space-x-6 mt-3">
         {/* Decorative Glow */}
         <div className="absolute top-0 left-0 w-64 h-64 bg-yellow-400 opacity-20 blur-3xl rounded-full"></div>
         <div className="absolute bottom-0 right-0 w-72 h-72 bg-amber-500 opacity-10 blur-3xl rounded-full"></div>
@@ -88,10 +88,10 @@ function App() {
       </section>
 
       {/* Projects Section */}
-<section className="snap-start mt-16 space-y-12">
+<section className="mt-12 sm:mt-16 space-y-10 sm:space-y-12 max-w-6xl mx-auto w-full min-w-0">
   {/* Header */}
-  <div className="text-center mb-8">
-    <h2 className="text-5xl font-extrabold text-gray-900 drop-shadow-sm">
+  <div className="text-center mb-6 sm:mb-8">
+    <h2 className="text-4xl sm:text-5xl font-extrabold text-gray-900 drop-shadow-sm">
       <span className="bg-gradient-to-r from-amber-600 to-yellow-700 bg-clip-text text-transparent">
         My Works
       </span>
@@ -101,11 +101,49 @@ function App() {
 
   {/* Projects */}
   <div className="flex flex-col space-y-8">
-    {/* Project 1 — ShiftGenie */}
-    <div className="snap-center flex flex-col md:flex-row items-center md:items-start md:space-x-6 bg-amber-50 p-6 md:p-8 rounded-2xl shadow-lg hover:shadow-yellow-300/40 transition-all duration-300">
+    {/* Project — GeoJSON Editor */}
+    <div className="flex flex-col md:flex-row-reverse items-stretch md:items-start gap-6 md:gap-8 bg-amber-50 p-5 sm:p-6 md:p-8 rounded-2xl shadow-lg hover:shadow-yellow-300/40 transition-all duration-300 w-full min-w-0">
+      {/* Wide screenshot: contained column */}
+      <div className="flex flex-col items-stretch w-full md:w-[42%] md:max-w-xl shrink-0 min-w-0">
+        <div className="rounded-xl overflow-hidden bg-gradient-to-b from-slate-100/90 to-amber-100/40 border border-amber-200/60 shadow-inner w-full flex items-center justify-center p-2 sm:p-3">
+          <img
+            src={`${import.meta.env.BASE_URL}Geojson.png`}
+            alt="GeoJSON Editor — map and JSON editing interface"
+            className="w-full max-w-full h-auto max-h-[14rem] sm:max-h-[16rem] md:max-h-[18rem] object-contain object-center"
+          />
+        </div>
+        <a
+          href="https://geojsoneditor.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-3 flex items-center justify-center md:justify-start gap-1.5 text-base font-semibold text-blue-700 hover:text-blue-900 underline"
+        >
+          <img src={`${import.meta.env.BASE_URL}link.png`} alt="" className="w-5 h-5 shrink-0" aria-hidden />
+          geojsoneditor.com
+        </a>
+      </div>
+
+      <div className="md:flex-1 text-gray-900 space-y-3 min-w-0">
+        <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold leading-tight">
+          GeoJSON Editor — Dev GIS tool 🗺️
+        </h3>
+        <p className="text-base sm:text-lg md:text-xl font-semibold leading-relaxed">
+          Browser-based editor for creating, editing, and validating <span className="text-amber-700">GeoJSON</span> on an interactive map.
+          Built for developers and analysts who need quick geometry edits without a heavy desktop GIS stack.
+        </p>
+        <ul className="list-disc pl-5 space-y-1 text-gray-800 font-semibold text-sm sm:text-base">
+          <li>Interactive map + JSON editing workflow</li>
+          <li>Draw, tweak, and inspect geometries with instant visual feedback</li>
+          <li>Lightweight web app focused on developer productivity</li>
+        </ul>
+      </div>
+    </div>
+
+    {/* Project — ShiftGenie */}
+    <div className="flex flex-col md:flex-row items-center md:items-start gap-6 md:gap-8 bg-amber-50 p-5 sm:p-6 md:p-8 rounded-2xl shadow-lg hover:shadow-yellow-300/40 transition-all duration-300 w-full min-w-0">
       {/* Image */}
-      <div className="flex flex-col md:mt-12 items-center md:w-2/7 space-y-3">
-        <img src={`${import.meta.env.BASE_URL}ShiftGenieLogo_tilted.png`} alt="ShiftGenie" className="w-48 h-auto object-contain transition-transform duration-300 hover:scale-105" />
+      <div className="flex flex-col md:mt-8 items-center md:w-[28%] shrink-0 space-y-3 w-full min-w-0">
+        <img src={`${import.meta.env.BASE_URL}ShiftGenieLogo_tilted.png`} alt="ShiftGenie" className="w-40 sm:w-48 max-w-full h-auto object-contain transition-transform duration-300 hover:scale-105" />
         <div className="flex space-x-4">
           <a href="https://play.google.com/store/apps/details?id=com.hitesh.ShiftGenieApp&hl=en_US" target="_blank" rel="noopener noreferrer">
             <img src={`${import.meta.env.BASE_URL}playstore.svg`} alt="Play Store" className="w-12 h-12 transition-transform duration-300 hover:scale-110" />
@@ -117,8 +155,8 @@ function App() {
       </div>
 
       {/* Text */}
-  <div className="md:w-5/7 text-gray-900 space-y-3">
-    <h3 className="text-3xl md:text-4xl font-extrabold">
+  <div className="md:flex-1 text-gray-900 space-y-3 min-w-0">
+    <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold leading-tight">
       ShiftGenie — Smart Shift Management ✨
     </h3>
     <p className="text-lg md:text-xl font-semibold leading-relaxed">
@@ -138,18 +176,18 @@ function App() {
   </div>
 </div>
 
-    {/* Project 2 — DFW Delay Predictor */}
-    <div className="snap-center flex flex-col md:flex-row-reverse items-center md:items-start md:space-x-6 md:space-x-reverse bg-amber-50 p-6 md:p-8 rounded-2xl shadow-lg hover:shadow-yellow-300/40 transition-all duration-300">
+    {/* Project — DFW Delay Predictor */}
+    <div className="flex flex-col md:flex-row-reverse items-center md:items-start gap-6 md:gap-8 bg-amber-50 p-5 sm:p-6 md:p-8 rounded-2xl shadow-lg hover:shadow-yellow-300/40 transition-all duration-300 w-full min-w-0">
       {/* Image */}
-      <div className="flex flex-col items-center md:w-1/3 md:mt-6 space-y-3">
-        <img src={`${import.meta.env.BASE_URL}dfw_fd.webp`} alt="DFW Flight Delay System" className="w-72 h-44 md:w-80 md:h-52 rounded-xl shadow-sm transition-transform duration-300 hover:scale-105" />
-        <img src={`${import.meta.env.BASE_URL}pred-stats.webp`} alt="Prediction Stats" className="hidden md:block w-72 h-44 md:w-80 md:h-52  rounded-xl shadow-sm transition-transform duration-300 hover:scale-105" />
+      <div className="flex flex-col items-center md:w-1/3 md:mt-4 space-y-3 w-full min-w-0 shrink-0">
+        <img src={`${import.meta.env.BASE_URL}dfw_fd.webp`} alt="DFW Flight Delay System" className="w-full max-w-xs sm:max-w-sm md:max-w-md h-auto aspect-video object-cover rounded-xl shadow-sm transition-transform duration-300 hover:scale-105" />
+        <img src={`${import.meta.env.BASE_URL}pred-stats.webp`} alt="Prediction Stats" className="hidden md:block w-full max-w-md h-auto aspect-video object-cover rounded-xl shadow-sm transition-transform duration-300 hover:scale-105" />
       </div>
 
       {/* Text */}
-  <div className="md:w-2/3 text-gray-900 space-y-3">
-    <div className="flex items-center space-x-2 ">
-      <h3 className="text-3xl md:text-4xl font-extrabold w-2/3 md:w-auto">
+  <div className="md:flex-1 text-gray-900 space-y-3 min-w-0 w-full">
+    <div className="flex flex-wrap items-center gap-2">
+      <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold leading-tight">
         DFW Flight Delay Prediction ✈️
       </h3>
       <a href="https://medium.com/@suryadevarahitesh170/predicting-the-unpredictable-my-attempt-at-forecasting-dfw-flight-delays-with-machine-learning-a22cde9c5cba" target="_blank" rel="noopener noreferrer" className="hover:scale-110 transition duration-300">
@@ -162,109 +200,19 @@ function App() {
     </a>
 
     <p className="text-lg md:text-xl font-semibold leading-relaxed">
-      End-to-end predictive analytics system for forecasting flight delays at DFW Airport using <span className="text-amber-700">machine learning, weather data, and flight schedules</span>. 
-      Built with <span className="text-amber-700">AWS S3, EMR Spark, Athena</span>, <span className="text-amber-700">Flask</span>, and <span className="text-amber-700">XGBoost ML models</span>.
+      Predictive system for DFW flight delays using <span className="text-amber-700">ML, weather, and schedule data</span>, with <span className="text-amber-700">S3, EMR Spark, Athena</span>, <span className="text-amber-700">Flask</span>, and <span className="text-amber-700">XGBoost</span>.
     </p>
 
     <ul className="list-disc pl-5 space-y-1 text-gray-800 font-semibold text-sm md:text-base">
-      <li>Daily scraping of DFW flight schedules + fetching next-day weather forecasts via OpenWeather API</li>
-      <li>Data pipelines for ETL using <span className="text-amber-700">S3, EMR Spark & Athena</span></li>
-      <li>RESTful APIs with <span className="text-amber-700">Flask</span> for delivering predictions to the frontend</li>
-      <li>ML classification models to predict delays (70–80% accuracy for weather-related delays)</li>
-      <li>Real-time, interactive dashboard with flight search & performance tracking</li>
-      <li>Full-stack development: frontend, backend, database, ML integration, cloud deployment</li>
+      <li>Daily scraping of DFW schedules + next-day weather via OpenWeather API</li>
+      <li>ETL pipelines on <span className="text-amber-700">S3, EMR Spark & Athena</span></li>
+      <li><span className="text-amber-700">XGBoost</span> models for delay prediction (70–80% accuracy on weather-related delays)</li>
+      <li>Interactive dashboard with flight search and performance tracking</li>
     </ul>
-
-    <p className="text-gray-700 text-sm md:text-base">
-      While flight delays are complex and influenced by many unpredictable factors, this project demonstrates my ability to tackle real-world problems end-to-end — from collecting and cleaning messy data, building cloud infrastructure, training ML models, to deploying a functional web app.
-    </p>
   </div>
 </div>
   </div>
 </section>
-
-
-
-
-
-
-      {/* Contact Section */}
-      <section className="snap-center mt-20 bg-gradient-to-br from-amber-100 via-yellow-200 to-amber-300 py-16 rounded-3xl shadow-xl relative overflow-hidden">
-        {/* Decorative Glow */}
-        <div className="absolute top-0 left-0 w-64 h-64 bg-yellow-400 opacity-20 blur-3xl rounded-full"></div>
-        <div className="absolute bottom-0 right-0 w-72 h-72 bg-amber-500 opacity-10 blur-3xl rounded-full"></div>
-
-        {/* Heading */}
-        <h2 className="text-5xl font-poppins font-extrabold text-center text-gray-900 mb-4 drop-shadow-sm">
-          Let’s Connect ✨
-        </h2>
-        <div className="w-24 h-1 bg-yellow-600 mx-auto rounded-full mb-10"></div>
-
-        <div className="max-w-2xl mx-auto text-center space-y-8 px-6 relative z-10">
-          {/* Intro Text */}
-          <p className="text-xl text-gray-900 font-semibold leading-relaxed">
-            Have an exciting idea, project, or just want to say hi?  
-            I’d love to hear from you — reach out and let’s make something great together.
-          </p>
-
-          {/* Email Section */}
-          <div className="flex items-center justify-center space-x-3 pt-2">
-            <img
-              src={`${import.meta.env.BASE_URL}email.png`}
-              alt="Email"
-              className="w-11 h-11 drop-shadow-md hover:scale-110 transition-transform duration-300"
-            />
-            <a
-              href="mailto:hiteshsuryadevara170@gmail.com"
-              className="text-gray-900 font-bold text-lg underline decoration-yellow-600 hover:text-yellow-800 transition-all"
-            >
-              hiteshsuryadevara170@gmail.com
-            </a>
-          </div>
-
-          {/* Contact Form */}
-          <form
-            action="mailto:hiteshsuryadevara170@gmail.com"
-            method="POST"
-            className="bg-white/80 backdrop-blur-md p-8 rounded-3xl shadow-lg space-y-5 text-left border border-yellow-300 hover:shadow-yellow-300/40 transition-all duration-300"
-          >
-            <input
-              type="text"
-              name="name"
-              placeholder="Your Name"
-              className="w-full px-4 py-3 border border-yellow-400 rounded-xl focus:outline-none focus:ring-2 focus:ring-yellow-500 text-gray-900 font-semibold placeholder-gray-500"
-              required
-            />
-            <input
-              type="email"
-              name="email"
-              placeholder="Your Email"
-              className="w-full px-4 py-3 border border-yellow-400 rounded-xl focus:outline-none focus:ring-2 focus:ring-yellow-500 text-gray-900 font-semibold placeholder-gray-500"
-              required
-            />
-            <textarea
-              name="message"
-              rows={4}
-              placeholder="Your Message"
-              className="w-full px-4 py-3 border border-yellow-400 rounded-xl focus:outline-none focus:ring-2 focus:ring-yellow-500 text-gray-900 font-semibold placeholder-gray-500"
-              required
-            ></textarea>
-
-            <div className="text-center">
-              <button
-                type="submit"
-                className="bg-yellow-500 text-black font-bold px-8 py-3 rounded-xl shadow-md hover:bg-yellow-600 hover:shadow-yellow-400/60 hover:scale-105 transition-transform duration-300"
-              >
-                Send Message 🚀
-              </button>
-            </div>
-          </form>
-        </div>
-      </section>
-
-
-
-
 
     </div>
   )
