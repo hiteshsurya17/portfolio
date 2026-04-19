@@ -101,6 +101,45 @@ function App() {
 
   {/* Projects */}
   <div className="flex flex-col space-y-8">
+    {/* Project — CustomMaps */}
+    <div className="flex flex-col md:flex-row-reverse items-stretch gap-6 md:gap-8 bg-amber-50 p-5 sm:p-6 md:p-8 rounded-2xl shadow-lg hover:shadow-yellow-300/40 transition-all duration-300 w-full min-w-0">
+      <div className="flex flex-col items-stretch justify-center w-full md:w-[42%] md:max-w-xl shrink-0 min-w-0 md:min-h-0">
+        <div className="rounded-xl overflow-hidden bg-gradient-to-b from-slate-100/90 to-amber-100/40 border border-amber-200/60 shadow-inner w-full flex items-center justify-center p-2 sm:p-3">
+          <img
+            src={`${import.meta.env.BASE_URL}custommaps.png`}
+            alt="CustomMaps — interactive map builder"
+            className="w-full max-w-full h-auto max-h-[14rem] sm:max-h-[16rem] md:max-h-[18rem] object-contain object-center"
+          />
+        </div>
+        <a
+          href="https://custommaps.io"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-3 flex items-center justify-center md:justify-start gap-1.5 text-base font-semibold text-blue-700 hover:text-blue-900 underline"
+        >
+          <img src={`${import.meta.env.BASE_URL}link.png`} alt="" className="w-5 h-5 shrink-0" aria-hidden />
+          custommaps.io
+        </a>
+      </div>
+
+      <div className="md:flex-1 text-gray-900 space-y-3 min-w-0">
+        <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold leading-tight">
+          CustomMaps — AI-assisted presentation maps 🌍
+        </h3>
+        <p className="text-base sm:text-lg md:text-xl font-semibold leading-relaxed">
+          <span className="text-amber-700">React + Vite + Zustand</span> map editor with a <span className="text-amber-700">FastAPI</span> +{' '}
+          <span className="text-amber-700">PostgreSQL</span> API. Basemap and region <span className="text-amber-700">GeoJSON</span> ship over a{' '}
+          <span className="text-amber-700">CDN</span> so clients fetch geometry fast without bloating the bundle; the <span className="text-amber-700">LLM</span> assistant is{' '}
+          <span className="text-amber-700">rate-limited</span> to cap inference cost and abuse in production.
+        </p>
+        <ul className="list-disc pl-5 space-y-1 text-gray-800 font-semibold text-sm sm:text-base">
+          <li>Assistant turns natural-language prompts into fills, palette, structured legends, and titles</li>
+          <li>Brush painting, multiple map themes, on-map legend layout, labels, borders, undo/redo</li>
+          <li>Export presentation-ready <span className="text-amber-700">PNG</span> and <span className="text-amber-700">SVG</span> for slides and reports</li>
+        </ul>
+      </div>
+    </div>
+
     {/* Project — GeoJSON Editor */}
     <div className="flex flex-col md:flex-row-reverse items-stretch md:items-start gap-6 md:gap-8 bg-amber-50 p-5 sm:p-6 md:p-8 rounded-2xl shadow-lg hover:shadow-yellow-300/40 transition-all duration-300 w-full min-w-0">
       {/* Wide screenshot: contained column */}
@@ -173,42 +212,6 @@ function App() {
       <li>Supports multi-location management: create/repeat shifts, assign location managers, track schedules across stores</li>
     </ul>
     
-  </div>
-</div>
-
-    {/* Project — DFW Delay Predictor */}
-    <div className="flex flex-col md:flex-row-reverse items-center md:items-start gap-6 md:gap-8 bg-amber-50 p-5 sm:p-6 md:p-8 rounded-2xl shadow-lg hover:shadow-yellow-300/40 transition-all duration-300 w-full min-w-0">
-      {/* Image */}
-      <div className="flex flex-col items-center md:w-1/3 md:mt-4 space-y-3 w-full min-w-0 shrink-0">
-        <img src={`${import.meta.env.BASE_URL}dfw_fd.webp`} alt="DFW Flight Delay System" className="w-full max-w-xs sm:max-w-sm md:max-w-md h-auto aspect-video object-cover rounded-xl shadow-sm transition-transform duration-300 hover:scale-105" />
-        <img src={`${import.meta.env.BASE_URL}pred-stats.webp`} alt="Prediction Stats" className="hidden md:block w-full max-w-md h-auto aspect-video object-cover rounded-xl shadow-sm transition-transform duration-300 hover:scale-105" />
-      </div>
-
-      {/* Text */}
-  <div className="md:flex-1 text-gray-900 space-y-3 min-w-0 w-full">
-    <div className="flex flex-wrap items-center gap-2">
-      <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold leading-tight">
-        DFW Flight Delay Prediction ✈️
-      </h3>
-      <a href="https://medium.com/@suryadevarahitesh170/predicting-the-unpredictable-my-attempt-at-forecasting-dfw-flight-delays-with-machine-learning-a22cde9c5cba" target="_blank" rel="noopener noreferrer" className="hover:scale-110 transition duration-300">
-        <img src={`${import.meta.env.BASE_URL}blog.png`} alt="Blog" className="w-10 h-10 md:w-9 md:h-9" />
-      </a>
-    </div>
-    
-    <a href="https://hiteshdfwdelaysense.pythonanywhere.com/" target="_blank" rel="noopener noreferrer" className="flex items-center text-base font-semibold text-blue-700 hover:text-blue-900 underline mb-1">
-      <img src={`${import.meta.env.BASE_URL}link.png`} alt="Link" className="w-5 h-5 mr-1" /> hiteshdfwdelaysense.com
-    </a>
-
-    <p className="text-lg md:text-xl font-semibold leading-relaxed">
-      Predictive system for DFW flight delays using <span className="text-amber-700">ML, weather, and schedule data</span>, with <span className="text-amber-700">S3, EMR Spark, Athena</span>, <span className="text-amber-700">Flask</span>, and <span className="text-amber-700">XGBoost</span>.
-    </p>
-
-    <ul className="list-disc pl-5 space-y-1 text-gray-800 font-semibold text-sm md:text-base">
-      <li>Daily scraping of DFW schedules + next-day weather via OpenWeather API</li>
-      <li>ETL pipelines on <span className="text-amber-700">S3, EMR Spark & Athena</span></li>
-      <li><span className="text-amber-700">XGBoost</span> models for delay prediction (70–80% accuracy on weather-related delays)</li>
-      <li>Interactive dashboard with flight search and performance tracking</li>
-    </ul>
   </div>
 </div>
   </div>
