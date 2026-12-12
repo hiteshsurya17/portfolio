@@ -1,1 +1,13 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --color-paper: #f3efe6;
+  --color-ink: #1a1814;
+  --color-body: #2e2a26;
+  --color-muted: #6a645c;
+  --color-moss: #155e48;
+  --color-card: #fffdf8;
+  --color-line: #e4dcd1;
+}
