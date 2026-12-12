@@ -3,7 +3,6 @@ import './App.css'
 const base = import.meta.env.BASE_URL
 
 const links = [
-  { label: 'Resume', href: `${base}Hitesh_resume_0825.pdf` },
   { label: 'Certifications', href: 'https://www.credly.com/users/hitesh-chowdary-suryadevara/badges#credly' },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/hitesh-chowdary-suryadevara/' },
   { label: 'GitHub', href: 'https://github.com/hiteshsurya17' },
@@ -180,23 +179,15 @@ function App() {
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <a
-                  href={links[0].href}
+                  href={links[1].href}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center rounded-full bg-ink px-4 py-2 text-sm font-semibold text-paper transition-colors hover:bg-moss"
                 >
-                  Resume
-                </a>
-                <a
-                  href={links[2].href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center rounded-full border border-line bg-card px-4 py-2 text-sm font-semibold text-ink transition-colors hover:border-moss hover:text-moss"
-                >
                   LinkedIn
                 </a>
                 <a
-                  href={links[3].href}
+                  href={links[2].href}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center rounded-full border border-line bg-card px-4 py-2 text-sm font-semibold text-ink transition-colors hover:border-moss hover:text-moss"
