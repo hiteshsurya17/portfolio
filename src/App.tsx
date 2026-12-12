@@ -21,7 +21,6 @@ type Project = {
   fit: 'cover' | 'contain'
   well: string
   featured?: boolean
-  flip?: boolean
   summary: string
   points: string[]
   tags: string[]
@@ -59,9 +58,8 @@ const projects: Project[] = [
     alt: 'CustomMaps editor showing a population-density map of South America',
     width: 1440,
     height: 900,
-    fit: 'contain',
-    well: 'bg-[#171c27]',
-    flip: true,
+    fit: 'cover',
+    well: 'bg-[#efe8fb]',
     summary:
       'Map editor for presentation maps. React, Vite, and Zustand on the client, FastAPI and PostgreSQL on the API. Basemap and region GeoJSON ship over a CDN so clients fetch geometry without bloating the bundle, and the language-model assistant is rate-limited in production.',
     points: [
@@ -80,8 +78,8 @@ const projects: Project[] = [
     alt: 'GeoJSON Editor with a map of Africa and a sidebar for importing and styling geometries',
     width: 1440,
     height: 900,
-    fit: 'contain',
-    well: 'bg-[#e7eef2]',
+    fit: 'cover',
+    well: 'bg-[#efe8fb]',
     summary:
       'Browser editor for creating, editing, and validating GeoJSON on an interactive map. Built for developers and analysts who need quick geometry edits without a heavy desktop GIS stack.',
     points: [
@@ -114,49 +112,6 @@ function TextLink({ href, children, className = '' }: { href: string; children: 
   )
 }
 
-function ProjectBody({ project }: { project: Project }) {
-  return (
-    <div className="flex flex-col gap-6 p-6 sm:p-8 md:p-10">
-      <div className="flex items-baseline justify-between gap-4">
-        <p className="font-serif text-sm italic text-moss">{project.index}</p>
-        <p className="text-xs font-medium uppercase tracking-[0.18em] text-muted">Live</p>
-      </div>
-      <div className="space-y-4">
-        <h3 className="font-serif text-4xl font-medium tracking-tight text-ink sm:text-5xl">
-          <a href={project.href} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-moss">
-            {project.title}
-          </a>
-        </h3>
-        <p className="text-base leading-relaxed text-body sm:text-[1.05rem]">{project.summary}</p>
-      </div>
-      <ul className="space-y-2.5 text-sm leading-relaxed text-body sm:text-[0.95rem]">
-        {project.points.map((point) => (
-          <li key={point} className="flex gap-3">
-            <span className="mt-[0.7em] h-px w-4 shrink-0 bg-moss" aria-hidden="true" />
-            <span>{point}</span>
-          </li>
-        ))}
-      </ul>
-      <div className="mt-auto flex flex-wrap gap-2 pt-1">
-        {project.tags.map((tag) => (
-          <span key={tag} className="rounded-full border border-line bg-paper px-2.5 py-1 text-xs font-medium text-body">
-            {tag}
-          </span>
-        ))}
-      </div>
-      <a
-        href={project.href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="group inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-moss"
-      >
-        {project.link}
-        <Arrow />
-      </a>
-    </div>
-  )
-}
-
 function ProjectMedia({ project, className = '' }: { project: Project; className?: string }) {
   return (
     <div className={`flex items-center justify-center overflow-hidden ${project.well} ${className}`}>
@@ -167,7 +122,7 @@ function ProjectMedia({ project, className = '' }: { project: Project; className
         height={project.height}
         className={
           project.fit === 'cover'
-            ? 'h-full w-full object-cover'
+            ? 'h-full w-full object-cover object-center'
             : 'h-auto w-full object-contain p-3 sm:p-4'
         }
       />
@@ -252,7 +207,7 @@ function App() {
             </div>
 
             <figure className="md:col-span-5">
-              <div className="overflow-hidden rounded-[1.75rem] border border-line bg-card shadow-[0_24px_60px_-36px_rgba(26,24,20,0.55)]">
+              <div className="overflow-hidden rounded-[1.75rem] border border-line bg-card shadow-[0_24px_60px_-36px_rgba(76,29,149,0.45)]">
                 <img
                   src={`${base}hitesh_dp.png`}
                   alt="Hitesh Chowdary Suryadevara"
@@ -272,63 +227,51 @@ function App() {
           </div>
 
           <div className="flex flex-col gap-8 md:gap-10">
-            {projects.map((project) =>
-              project.featured ? (
-                <article key={project.title} className="overflow-hidden rounded-[1.75rem] border border-line bg-card">
-                  <ProjectMedia project={project} className="aspect-[16/9]" />
-                  <div className="grid md:grid-cols-2">
-                    <div className="flex flex-col gap-5 border-line p-6 sm:p-8 md:border-r md:p-10">
-                      <div className="flex items-baseline justify-between gap-4">
-                        <p className="font-serif text-sm italic text-moss">{project.index}</p>
-                        <p className="text-xs font-medium uppercase tracking-[0.18em] text-muted">Live</p>
-                      </div>
-                      <h3 className="font-serif text-4xl font-medium tracking-tight sm:text-5xl">
-                        <a href={project.href} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-moss">
-                          {project.title}
-                        </a>
-                      </h3>
-                      <p className="text-base leading-relaxed text-body sm:text-[1.05rem]">{project.summary}</p>
-                      <a
-                        href={project.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="group inline-flex w-fit items-center gap-1.5 pt-2 text-sm font-semibold text-moss"
-                      >
-                        {project.link}
-                        <Arrow />
+            {projects.map((project) => (
+              <article key={project.title} className="overflow-hidden rounded-[1.75rem] border border-line bg-card">
+                <ProjectMedia project={project} className="aspect-[16/9]" />
+                <div className="grid md:grid-cols-2">
+                  <div className="flex flex-col gap-5 border-line p-6 sm:p-8 md:border-r md:p-10">
+                    <div className="flex items-baseline justify-between gap-4">
+                      <p className="font-serif text-sm italic text-moss">{project.index}</p>
+                      <p className="text-xs font-medium uppercase tracking-[0.18em] text-muted">Live</p>
+                    </div>
+                    <h3 className="font-serif text-4xl font-medium tracking-tight sm:text-5xl">
+                      <a href={project.href} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-moss">
+                        {project.title}
                       </a>
-                    </div>
-                    <div className="flex flex-col gap-6 p-6 sm:p-8 md:p-10">
-                      <ul className="space-y-3 text-sm leading-relaxed text-body sm:text-[0.95rem]">
-                        {project.points.map((point) => (
-                          <li key={point} className="flex gap-3">
-                            <span className="mt-[0.7em] h-px w-4 shrink-0 bg-moss" aria-hidden="true" />
-                            <span>{point}</span>
-                          </li>
-                        ))}
-                      </ul>
-                      <div className="flex flex-wrap gap-2">
-                        {project.tags.map((tag) => (
-                          <span key={tag} className="rounded-full border border-line bg-paper px-2.5 py-1 text-xs font-medium text-body">
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
+                    </h3>
+                    <p className="text-base leading-relaxed text-body sm:text-[1.05rem]">{project.summary}</p>
+                    <a
+                      href={project.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group inline-flex w-fit items-center gap-1.5 pt-2 text-sm font-semibold text-moss"
+                    >
+                      {project.link}
+                      <Arrow />
+                    </a>
+                  </div>
+                  <div className="flex flex-col gap-6 p-6 sm:p-8 md:p-10">
+                    <ul className="space-y-3 text-sm leading-relaxed text-body sm:text-[0.95rem]">
+                      {project.points.map((point) => (
+                        <li key={point} className="flex gap-3">
+                          <span className="mt-[0.7em] h-px w-4 shrink-0 bg-moss" aria-hidden="true" />
+                          <span>{point}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="flex flex-wrap gap-2">
+                      {project.tags.map((tag) => (
+                        <span key={tag} className="rounded-full border border-line bg-paper px-2.5 py-1 text-xs font-medium text-body">
+                          {tag}
+                        </span>
+                      ))}
                     </div>
                   </div>
-                </article>
-              ) : (
-                <article key={project.title} className="overflow-hidden rounded-[1.75rem] border border-line bg-card">
-                  <div className="grid md:grid-cols-2 md:items-start">
-                    <ProjectMedia
-                      project={project}
-                      className={project.flip ? 'md:order-2' : ''}
-                    />
-                    <ProjectBody project={project} />
-                  </div>
-                </article>
-              ),
-            )}
+                </div>
+              </article>
+            ))}
           </div>
         </section>
       </main>

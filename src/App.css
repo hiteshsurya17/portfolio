@@ -3,11 +3,11 @@
 @theme {
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Fraunces", "Iowan Old Style", Georgia, serif;
-  --color-paper: #f3efe6;
-  --color-ink: #1a1814;
-  --color-body: #2e2a26;
-  --color-muted: #6a645c;
-  --color-moss: #155e48;
-  --color-card: #fffdf8;
-  --color-line: #e4dcd1;
+  --color-paper: #f5f0fc;
+  --color-ink: #241b36;
+  --color-body: #3f3458;
+  --color-muted: #72668a;
+  --color-moss: #6d28d9;
+  --color-card: #fffbff;
+  --color-line: #e4d9f4;
 }

@@ -12,16 +12,16 @@ body {
 }
 
 ::selection {
-  background: #cfe3d8;
-  color: #1a1814;
+  background: #ddd0f7;
+  color: #241b36;
 }
 
 :focus-visible {
-  outline: 2px solid #155e48;
+  outline: 2px solid #6d28d9;
   outline-offset: 3px;
 }
 
 .hero-dots {
-  background-image: radial-gradient(rgba(26, 24, 20, 0.16) 0.7px, transparent 0.7px);
+  background-image: radial-gradient(rgba(109, 40, 217, 0.18) 0.7px, transparent 0.7px);
   background-size: 22px 22px;
 }
